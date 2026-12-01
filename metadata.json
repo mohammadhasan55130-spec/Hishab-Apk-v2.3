@@ -1,0 +1,6 @@
+{
+  "name": "ব্যক্তিগত হিসাব",
+  "description": "Personal finance, mess meal, bazar, and cash-in-hand ledger app (Credit: Hasan AL RABBI ).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

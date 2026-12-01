@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "PersonalTransaction": {
+      "title": "PersonalTransaction",
+      "description": "A personal income or expense entry for a student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["INCOME", "EXPENSE"],
+          "description": "Whether the transaction adds or deducts cash."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "ALLOWANCE",
+            "TUITION",
+            "FOOD_TEA",
+            "RENT",
+            "COLLEGE",
+            "COACHING",
+            "UTILITY_BILLS",
+            "TRANSPORT",
+            "STUDY",
+            "MOBILE_NET",
+            "SHOPPING",
+            "HEALTH",
+            "LOAN_GIVEN",
+            "LOAN_RETURNED",
+            "LOAN_TAKEN",
+            "LOAN_REPAID",
+            "BKASH_CASHOUT",
+            "BKASH_CASHIN",
+            "BKASH_SEND_MONEY",
+            "BKASH_RECHARGE",
+            "BKASH_PAYMENT",
+            "OTHER"
+          ],
+          "description": "Personal transaction category."
+        },
+        "wallet": {
+          "type": "string",
+          "enum": ["CASH", "BKASH"],
+          "description": "Wallet medium (CASH or BKASH)."
+        },
+        "dueDateMillis": {
+          "type": "integer",
+          "description": "Optional loan return reminder epoch millis."
+        },
+        "loanSettled": {
+          "type": "boolean",
+          "description": "True once a loan has been repaid."
+        },
+        "settledDateMillis": {
+          "type": "integer",
+          "description": "Epoch milliseconds when the loan was repaid/settled."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive Taka amount."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional short description (empty string if omitted)."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Month identifier in YYYY-MM format."
+        },
+        "dateMillis": {
+          "type": "integer",
+          "description": "Transaction date in epoch milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "type",
+        "category",
+        "amount",
+        "note",
+        "monthKey",
+        "dateMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MessMember": {
+      "title": "MessMember",
+      "description": "A mess participant tracked in the user's mess ledger.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the mess member."
+        },
+        "selfMember": {
+          "type": "boolean",
+          "description": "True for the student's own member profile."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the member is active for fixed bill sharing."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "selfMember",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MessMealEntry": {
+      "title": "MessMealEntry",
+      "description": "Daily breakfast, lunch, and dinner meal counts for a mess member.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "memberId": {
+          "type": "string",
+          "description": "Document ID of the MessMember."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Month identifier in YYYY-MM format."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Date identifier in YYYY-MM-DD format."
+        },
+        "breakfast": {
+          "type": "number",
+          "description": "Breakfast meal count (0.0 to 10.0)."
+        },
+        "lunch": {
+          "type": "number",
+          "description": "Lunch meal count (0.0 to 10.0)."
+        },
+        "dinner": {
+          "type": "number",
+          "description": "Dinner meal count (0.0 to 10.0)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "memberId",
+        "monthKey",
+        "dateKey",
+        "breakfast",
+        "lunch",
+        "dinner",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MessLedgerEntry": {
+      "title": "MessLedgerEntry",
+      "description": "A mess bazar purchase, shared fixed bill, or member deposit.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Month identifier in YYYY-MM format."
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["BAZAR", "FIXED_BILL", "DEPOSIT"],
+          "description": "Type of mess ledger entry."
+        },
+        "title": {
+          "type": "string",
+          "description": "Item or bill description."
+        },
+        "memberId": {
+          "type": "string",
+          "description": "Member ID associated with this bazar, bill, or deposit."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive Taka amount."
+        },
+        "dateMillis": {
+          "type": "integer",
+          "description": "Entry date in epoch milliseconds."
+        },
+        "wallet": {
+          "type": "string",
+          "enum": ["CASH", "BKASH"],
+          "description": "Wallet medium (CASH or BKASH)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "entryType",
+        "title",
+        "memberId",
+        "amount",
+        "dateMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/personal_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/PersonalTransaction" },
+      "description": "User-scoped personal income and expense transactions."
+    },
+    "/users/{userId}/mess_members/{memberId}": {
+      "schema": { "$ref": "#/entities/MessMember" },
+      "description": "User-scoped mess members tracked by the student."
+    },
+    "/users/{userId}/mess_meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MessMealEntry" },
+      "description": "User-scoped daily meal logs for mess members."
+    },
+    "/users/{userId}/mess_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/MessLedgerEntry" },
+      "description": "User-scoped mess bazar, fixed bills, and deposit entries."
+    }
+  }
+}
